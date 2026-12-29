@@ -1,0 +1,14 @@
+{
+  "name": "@opengxp/tap-manifest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "@opengxp/kit": "0.1.0"
+  }
+}

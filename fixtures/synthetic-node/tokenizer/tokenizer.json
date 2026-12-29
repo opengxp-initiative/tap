@@ -1,0 +1,5 @@
+{
+  "version": "1.0",
+  "synthetic": true,
+  "vocab": { "<unk>": 0, "<s>": 1, "</s>": 2, "hello": 3, "gxp": 4 }
+}

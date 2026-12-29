@@ -1,0 +1,6 @@
+{
+  "temperature": 0,
+  "seed": 42,
+  "maxTokens": 256,
+  "contextWindowTokens": 4096
+}

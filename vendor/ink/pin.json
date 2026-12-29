@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/opengxp-initiative/ink",
+  "commit": "f6522c0a980b8b0f88ff930a565c9781bf9eeca9",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "ts/packages/format/package.json": "2d8a54d62bed75d36492e102dd1616e3eefcf28edb0a0cd964f498ccbee130c3",
+    "ts/packages/format/src/anchor.ts": "1c954093dec0b3226c9ad7cf11f5872169847cb76e1204225db28ee177b56300",
+    "ts/packages/format/src/bundle.ts": "b24effa365e0f5933e99df61a03fbb6bcdc4fe4f26bb451cbf0a04f4d5d7c45f",
+    "ts/packages/format/src/constants.ts": "d244086a378b1f736715fb9615df7812606902da7e83a4639f99c878e1cd8f59",
+    "ts/packages/format/src/dsse.ts": "78be2d74e4fe348c90eb5c187f9db15a68175715fe56314b151d67bcb0c04c2e",
+    "ts/packages/format/src/emitter.ts": "49dfb601a7fe870a972619cfbffbe7d9e76e6e16fa0f84eb3be2279d65fac9db",
+    "ts/packages/format/src/index.ts": "e19de6de61a0f27cce647dddc1a08f43b093b549ed2946631e6987c1a268bb83",
+    "ts/packages/format/src/keys.ts": "32029f41cb839d6f7f7efab455f07a0ebede05ceb184fa015b2a213ba4be7dd3",
+    "ts/packages/format/src/record.ts": "e679e3c47d701958b26027a58e3066e047bc03b3f3e73d752f688d890f8a8d3c",
+    "ts/packages/format/src/rfc3161.ts": "74d97be84049c96b55c8288b77b8df596b1397608f208a75bf89fd1e9935ef97",
+    "ts/packages/format/src/schemas/common.ts": "9304321a558a56ccce3402bc3da6875414f49a8fdbd97f540a69761b0ee90351",
+    "ts/packages/format/src/schemas/index.ts": "e03c141b282486ff8a773ad200d9006635b689f9a8cf63401c4b911ffa1f6767",
+    "ts/packages/format/src/schemas/records.ts": "0ebf199c01bd2dacbfcbb72f79d912abb574588453513b17770b51b4c12b4703",
+    "ts/packages/format/src/schemas/rules.ts": "650ffe2b03c25ad60ac50f131d78a6c1708841d8100441d82e83d02c5b53a908",
+    "ts/packages/format/src/schemas/structural.ts": "bc3b893006db105f75047019e288de716f5cd105fce69b973ce7b95efc96f3b9",
+    "ts/packages/kit/package.json": "37b5d53f3d2779df3f5363e19e725510094e60c2b09c63c17d135502a290ff09",
+    "ts/packages/kit/src/canonical.ts": "ac74a0c4c8ae1e93bb0e0775b64dc57a1e3f35d7fa249e616666d58abd0412c9",
+    "ts/packages/kit/src/digest.ts": "0d7d77bcc18d1e633999d86babf953245ac21a1fd59a7f303f73d8ae084a967f",
+    "ts/packages/kit/src/index.ts": "46b5b6f4c17a55be38edd45ae18dfe0a2ec354cef92930a3c27398c5ba11890a"
+  }
+}

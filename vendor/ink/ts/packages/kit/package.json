@@ -1,0 +1,11 @@
+{
+  "name": "@opengxp/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Shared OpenGxP kit: RFC 8785 canonical JSON and digests (Pin, Jig and Ink use the same implementation)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

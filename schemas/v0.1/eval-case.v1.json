@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opengxp.net/schemas/tap/v0.1/eval-case.v1.json",
+  "title": "Tap eval-case.v1 schema (v0.1)",
+  "$comment": "Generated from the zod schema in packages by scripts/schemas.ts (v0.1). Do not edit.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(dev|qa|ext|trn)-(en|de)-[0-9]{4}$"
+    },
+    "twinId": {
+      "type": "string",
+      "pattern": "^(dev|qa|ext|trn)-(en|de)-[0-9]{4}$"
+    },
+    "setVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "en",
+        "de"
+      ]
+    },
+    "taskFamily": {
+      "type": "string",
+      "enum": [
+        "deviation-narrative",
+        "procedure-qa",
+        "distribution-extraction",
+        "controlled-translation"
+      ]
+    },
+    "authoredByRole": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "authoredAt": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "licence": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "const": true
+    },
+    "holdback": {
+      "type": "boolean",
+      "const": false
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "expected": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,62}$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "normalized-units"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "trapNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    }
+  },
+  "required": [
+    "id",
+    "twinId",
+    "setVersion",
+    "lang",
+    "taskFamily",
+    "authoredByRole",
+    "authoredAt",
+    "licence",
+    "synthetic",
+    "holdback",
+    "input",
+    "instruction",
+    "expected",
+    "scoring"
+  ],
+  "additionalProperties": false
+}

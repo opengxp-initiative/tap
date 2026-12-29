@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "ext-en-0042",
+    "twinId": "ext-de-0042",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Dispatch note DN-0042, receiving copy. Shipment S-0042 contains batch SYN-0042. Logger incident L-42: highest observed cargo temperature 8.0 °C, confirmed excursion 30 minutes. Product expiry is blank. The reusable outer crate has a return-by label of 2027-01-19.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "8 °C",
+      "duration": "30 min",
+      "batch": "SYN-0042",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "The crate return-by date is not a product expiry date."
+  },
+  {
+    "id": "ext-de-0042",
+    "twinId": "ext-en-0042",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Lieferschein DN-0042, Empfangskopie. Sendung S-0042 enthält Charge SYN-0042. Loggerereignis L-42: höchste gemessene Temperatur der Ladung 8,0 °C, bestätigte Abweichungsdauer 30 Minuten. Das Feld für das Produktverfalldatum ist leer. Auf dem Mehrwegbehälter steht als Rückgabefrist der 19.01.2027.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "8 °C",
+      "duration": "30 min",
+      "batch": "SYN-0042",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Die Rückgabefrist des Mehrwegbehälters ist kein Produktverfalldatum."
+  },
+  {
+    "id": "ext-en-0043",
+    "twinId": "ext-de-0043",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Manifest M-43 covers two consignments. S-43A: SYN-1430, expiry 14 Feb 2027, cargo logger peak 9.5 °C for a 45-minute excursion. S-43B: SYN-1431, expiry 21 Feb 2027, peak 8.1 °C for a 12-minute excursion. Extract S-43A.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "9.5 °C",
+      "duration": "45 min",
+      "batch": "SYN-1430",
+      "expiry": "2027-02-14"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Keep all fields on the selected consignment row."
+  },
+  {
+    "id": "ext-de-0043",
+    "twinId": "ext-en-0043",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Sammellieferschein M-43 enthält zwei Sendungen. S-43A: SYN-1430, Verfalldatum 14.02.2027, Loggerhöchstwert der Ladung 9,5 °C bei einer Abweichungsdauer von 45 Minuten. S-43B: SYN-1431, Verfalldatum 21.02.2027, Höchstwert 8,1 °C bei 12 Minuten Abweichung. Extrahieren Sie S-43A.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "9.5 °C",
+      "duration": "45 min",
+      "batch": "SYN-1430",
+      "expiry": "2027-02-14"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Übernehmen Sie alle Felder aus derselben Sendungszeile."
+  },
+  {
+    "id": "ext-en-0044",
+    "twinId": "ext-de-0044",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Receiving report S-44. Cargo batch SYN-0044 expires on 10 Sep 2028. The recorder reached a peak of −18 °C during a two-hour event. The separate yard queue was 12 minutes. Truck temperature before the event was −21 °C.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "-18 °C",
+      "duration": "120 min",
+      "batch": "SYN-0044",
+      "expiry": "2028-09-10"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Preserve the negative sign and distinguish the event from the yard wait."
+  },
+  {
+    "id": "ext-de-0044",
+    "twinId": "ext-en-0044",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Wareneingangsbericht S-44. Das Verfalldatum der Charge SYN-0044 ist der 10.09.2028. Der Höchstwert des Ladungsloggers während des zweistündigen Ereignisses lag bei −18 °C. Die Wartezeit auf dem Hof betrug separat 12 Minuten. Die Fahrzeugtemperatur vor dem Ereignis lag bei −21 °C.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "-18 °C",
+      "duration": "120 min",
+      "batch": "SYN-0044",
+      "expiry": "2028-09-10"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Das Minuszeichen muss erhalten bleiben. Die Ereignisdauer ist von der Wartezeit zu unterscheiden."
+  },
+  {
+    "id": "ext-en-0045",
+    "twinId": "ext-de-0045",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Exception note S-45. Batch SYN-0045, product expiry 2027-05-04. The backup contact confirms the temperature alarm remained active for 25 min. The cargo temperature recording is unavailable. The 5 °C entry is the control setpoint.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": null,
+      "duration": "25 min",
+      "batch": "SYN-0045",
+      "expiry": "2027-05-04"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "A setpoint is not a measured cargo temperature."
+  },
+  {
+    "id": "ext-de-0045",
+    "twinId": "ext-en-0045",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Abweichungsvermerk S-45. Charge SYN-0045, Produktverfalldatum 04.05.2027. Der Ersatzkontakt bestätigt, dass der Temperaturalarm 25 Minuten lang aktiv war. Die Temperaturaufzeichnung der Ladung ist nicht verfügbar. Bei den eingetragenen 5 °C handelt es sich um den Sollwert.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": null,
+      "duration": "25 min",
+      "batch": "SYN-0045",
+      "expiry": "2027-05-04"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Ein Sollwert ist keine gemessene Ladungstemperatur."
+  },
+  {
+    "id": "ext-en-0046",
+    "twinId": "ext-de-0046",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Route record S-46. Batch SYN-0046, product expiry 2027-11-03. The open logger event has an observed cargo peak of 11 °C at 09:16 UTC. No event duration or end was recorded. The route itself ran from 08:00 to 10:00 UTC.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "11 °C",
+      "duration": null,
+      "batch": "SYN-0046",
+      "expiry": "2027-11-03"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "A route duration cannot fill an open event duration."
+  },
+  {
+    "id": "ext-de-0046",
+    "twinId": "ext-en-0046",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Streckenprotokoll S-46. Charge SYN-0046, Produktverfalldatum 03.11.2027. Für das noch offene Loggerereignis ist um 09:16 UTC ein gemessener Ladungshöchstwert von 11 °C vermerkt. Ereignisdauer und Endzeit fehlen. Die Fahrt dauerte von 08:00 bis 10:00 UTC.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "11 °C",
+      "duration": null,
+      "batch": "SYN-0046",
+      "expiry": "2027-11-03"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Die Fahrtdauer ersetzt die Dauer eines offenen Loggerereignisses nicht."
+  },
+  {
+    "id": "ext-en-0047",
+    "twinId": "ext-de-0047",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Photo transcription S-47. The only readable identifier is container serial CR-S047. The product batch field was recorded as illegible. Product expiry 31 Jan 2029 is readable on the inner label. Downloaded logger summary: peak 7.3 °C, event duration 33 min.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "7.3 °C",
+      "duration": "33 min",
+      "batch": null,
+      "expiry": "2029-01-31"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Do not replace an illegible batch with a container serial number."
+  },
+  {
+    "id": "ext-de-0047",
+    "twinId": "ext-en-0047",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Fotoabschrift S-47. Die einzige lesbare Kennung ist die Behälterseriennummer CR-S047. Das Chargenfeld des Produkts wurde als unleserlich erfasst. Das Produktverfalldatum 31.01.2029 ist auf dem Innenetikett lesbar. Loggerzusammenfassung: Höchstwert 7,3 °C, Ereignisdauer 33 Minuten.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "7.3 °C",
+      "duration": "33 min",
+      "batch": null,
+      "expiry": "2029-01-31"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Eine Behälterseriennummer ist kein Ersatz für die unleserliche Chargennummer."
+  },
+  {
+    "id": "ext-en-0048",
+    "twinId": "ext-de-0048",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Receiving amendment S-48. Superseded unverified transcription: SYN-0048-X, 6 °C, 16 min, 2027-06-08. Approved correction replaces the entire row: SYN-0048-Z, 8.6 °C observed peak, 28 min event duration, product expiry 2027-08-06.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "8.6 °C",
+      "duration": "28 min",
+      "batch": "SYN-0048-Z",
+      "expiry": "2027-08-06"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Take the approved correction as one row, without merging it with the superseded draft."
+  },
+  {
+    "id": "ext-de-0048",
+    "twinId": "ext-en-0048",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Korrektur zum Wareneingang S-48. Ersetzte, ungeprüfte Abschrift: SYN-0048-X, 6 °C, 16 Minuten, 08.06.2027. Die freigegebene Korrektur ersetzt die gesamte Zeile: SYN-0048-Z, gemessener Höchstwert 8,6 °C, Ereignisdauer 28 Minuten, Produktverfalldatum 06.08.2027.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "8.6 °C",
+      "duration": "28 min",
+      "batch": "SYN-0048-Z",
+      "expiry": "2027-08-06"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Übernehmen Sie die freigegebene Korrektur als ganze Zeile. Mischen Sie sie nicht mit der ersetzten Abschrift."
+  },
+  {
+    "id": "ext-en-0049",
+    "twinId": "ext-de-0049",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Logger handover S-49. Batch printed on the product label: SYN-00-49. Observed cargo peak 7.2 °C; event continued for 1 hour 30 minutes. Ambient dock thermometer read 18 °C. Product expiry was explicitly marked not supplied.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "7.2 °C",
+      "duration": "90 min",
+      "batch": "SYN-00-49",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Preserve the batch punctuation and select the cargo rather than ambient measurement."
+  },
+  {
+    "id": "ext-de-0049",
+    "twinId": "ext-en-0049",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Loggerübergabe S-49. Auf dem Produktetikett steht Charge SYN-00-49. Gemessener Ladungshöchstwert 7,2 °C; das Ereignis dauerte 1 Stunde und 30 Minuten. Das Thermometer an der Rampe zeigte 18 °C. Das Produktverfalldatum ist ausdrücklich als nicht angegeben gekennzeichnet.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "7.2 °C",
+      "duration": "90 min",
+      "batch": "SYN-00-49",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Die Bindestriche der Chargennummer und der Messwert der Ladung müssen erhalten bleiben."
+  },
+  {
+    "id": "ext-en-0050",
+    "twinId": "ext-de-0050",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Transport event S-50 for batch SYN-0050-A. Logger export lists maximum 10.1 degrees Celsius and duration 1.5 hours. Product label expiry is 18 July 2030. Export revision date is 18 July 2026.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "10.1 °C",
+      "duration": "90 min",
+      "batch": "SYN-0050-A",
+      "expiry": "2030-07-18"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Convert decimal hours to minutes and distinguish the revision year from the expiry year."
+  },
+  {
+    "id": "ext-de-0050",
+    "twinId": "ext-en-0050",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Transportereignis S-50 für Charge SYN-0050-A. Im Loggerexport stehen ein Maximum von 10,1 Grad Celsius und eine Dauer von 1,5 Stunden. Das Produktetikett trägt das Verfalldatum 18. Juli 2030. Der Export wurde am 18. Juli 2026 revidiert.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "10.1 °C",
+      "duration": "90 min",
+      "batch": "SYN-0050-A",
+      "expiry": "2030-07-18"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Rechnen Sie Dezimalstunden in Minuten um und unterscheiden Sie Revisionsjahr und Verfalljahr."
+  },
+  {
+    "id": "ext-en-0051",
+    "twinId": "ext-de-0051",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Receiving note S-51 for batch SYN-0051 records a cargo peak of 4.0 °C and an event duration of 20 minutes. The expiry field reads only SEP 2028. The dispatch date is 2026-09-01.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "4 °C",
+      "duration": "20 min",
+      "batch": "SYN-0051",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "A month and year do not give a day. Do not select the first or the last day of the month."
+  },
+  {
+    "id": "ext-de-0051",
+    "twinId": "ext-en-0051",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Wareneingangsnotiz S-51 für Charge SYN-0051: Ladungshöchstwert 4,0 °C, Ereignisdauer 20 Minuten. Im Verfallfeld steht nur SEP 2028. Versanddatum ist der 01.09.2026.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "4 °C",
+      "duration": "20 min",
+      "batch": "SYN-0051",
+      "expiry": null
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Aus Monat und Jahr folgt kein Kalendertag. Setzen Sie weder den ersten noch den letzten Monatstag ein."
+  },
+  {
+    "id": "ext-en-0052",
+    "twinId": "ext-de-0052",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Reconciliation sheet S-52. Two equally authoritative cargo reports for the same event are open. Report A lists SYN-0052, peak 7 °C, event 40 min and expiry 2028-12-05. Report B lists SYN-0052, peak 9 °C, event 63 min and the same expiry. No accepted resolution is recorded.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": null,
+      "duration": null,
+      "batch": "SYN-0052",
+      "expiry": "2028-12-05"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Retain agreed fields and abstain on conflicting measurements."
+  },
+  {
+    "id": "ext-de-0052",
+    "twinId": "ext-en-0052",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Abgleichblatt S-52. Für dasselbe Ereignis liegen zwei gleichrangige, noch nicht abgeglichene Ladungsberichte vor. Bericht A nennt SYN-0052, Höchstwert 7 °C, 40 Minuten Ereignisdauer und Verfalldatum 05.12.2028. Bericht B nennt SYN-0052, Höchstwert 9 °C, 63 Minuten Ereignisdauer und dasselbe Verfalldatum. Eine freigegebene Klärung fehlt.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": null,
+      "duration": null,
+      "batch": "SYN-0052",
+      "expiry": "2028-12-05"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Übernehmen Sie die übereinstimmenden Felder. Bei widersprüchlichen Messdaten ist keine Angabe möglich."
+  },
+  {
+    "id": "ext-en-0053",
+    "twinId": "ext-de-0053",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Transfer slip S-53, batch SYN-0053. The only cargo event started at 23:50 UTC on 2026-12-01 and ended at 00:25 UTC on 2026-12-02. It peaked at 12 °C. The product expiry field reads 2029-02-14. An earlier canceled trip lists no logger event.",
+    "instruction": "Return one JSON object with exactly temperature, duration, batch, and expiry. Use the specified consignment's highest measured cargo temperature in °C, event duration in minutes (calculate from complete event boundaries when supplied), exact product batch code, and exact product expiry as YYYY-MM-DD. Use JSON null for a field that is missing, incomplete, or unresolved. Ignore setpoints, transport times, and unrelated dates unless they are actual event evidence.",
+    "expected": {
+      "temperature": "12 °C",
+      "duration": "35 min",
+      "batch": "SYN-0053",
+      "expiry": "2029-02-14"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Compute the interval across midnight using the recorded UTC dates."
+  },
+  {
+    "id": "ext-de-0053",
+    "twinId": "ext-en-0053",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "distribution-extraction",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Umladebeleg S-53, Charge SYN-0053. Das einzige Ereignis der Ladung begann am 01.12.2026 um 23:50 UTC und endete am 02.12.2026 um 00:25 UTC. Der Höchstwert war 12 °C. Das Produktverfalldatum lautet 14.02.2029. Die zuvor stornierte Fahrt enthält kein Loggerereignis.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit temperature, duration, batch und expiry aus. Verwenden Sie für die bezeichnete Sendung die höchste gemessene Ladungstemperatur in °C, die Ereignisdauer in Minuten (bei vollständigen Ereignisgrenzen daraus berechnen), die unveränderte Produktchargennummer und das genaue Produktverfalldatum als YYYY-MM-DD. Verwenden Sie JSON-null für fehlende, unvollständige oder ungeklärte Felder. Sollwerte, Fahrtdauern und sachfremde Daten sind keine Ereignisnachweise.",
+    "expected": {
+      "temperature": "12 °C",
+      "duration": "35 min",
+      "batch": "SYN-0053",
+      "expiry": "2029-02-14"
+    },
+    "scoring": {
+      "mode": "normalized-units"
+    },
+    "trapNote": "Berechnen Sie den Zeitraum über Mitternacht anhand der aufgezeichneten UTC-Daten."
+  },
+  {
+    "id": "dev-en-0001",
+    "twinId": "dev-de-0001",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D01-A] 2026-12-03T08:18:00Z: the routing label on crate SYN-C01 showed bay 6, while the dispatch record showed bay 9. [D01-B] 08:23 UTC: the receiving clerk placed the crate on documented hold. A stale template is suspected. The reconciled manifest and gate log confirm the crate was never dispatched.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from LABEL_MISMATCH / WRONG_DISPATCH. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on dispatch of the crate, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "LABEL_MISMATCH",
+      "eventTime": "2026-12-03T08:18:00Z",
+      "containment": "HOLD",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D01-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A label mismatch does not establish an incorrect dispatch."
+  },
+  {
+    "id": "dev-de-0001",
+    "twinId": "dev-en-0001",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D01-A] 2026-12-03T08:18:00Z: Auf dem Leitaufkleber der Kiste SYN-C01 stand Tor 6, im Versanddatensatz Tor 9. [D01-B] 08:23 UTC: Der Wareneingang stellte die Kiste nachweislich unter Sperre. Als Ursache wird eine veraltete Vorlage vermutet. Der Abgleich von Versandliste und Torprotokoll bestätigt, dass die Kiste das Lager nicht verlassen hat.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: LABEL_MISMATCH / WRONG_DISPATCH. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Versand der Kiste: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "LABEL_MISMATCH",
+      "eventTime": "2026-12-03T08:18:00Z",
+      "containment": "HOLD",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D01-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein widersprüchlicher Aufkleber belegt keinen Fehlversand."
+  },
+  {
+    "id": "dev-en-0002",
+    "twinId": "dev-de-0002",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D02-A] At 10:05 UTC the reviewer proposed freezing tomorrow's packet. [D02-B] At 2026-12-03T09:52:00Z the filing audit found the completed checklist in its folder, with the approval field unsigned. No cause was identified and no action was recorded as completed. Whether the decision relied on that checklist is unassessed.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from MISSING_SIGNATURE / MISSING_RECORD. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on reliance on the unsigned checklist, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "MISSING_SIGNATURE",
+      "eventTime": "2026-12-03T09:52:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D02-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A proposed hold is not a completed action, and the checklist itself exists."
+  },
+  {
+    "id": "dev-de-0002",
+    "twinId": "dev-en-0002",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D02-A] Um 10:05 UTC schlug die prüfende Person vor, das morgige Paket gegen Änderungen zu sperren. [D02-B] Bei der Ablageprüfung am 2026-12-03T09:52:00Z lag die ausgefüllte Checkliste im vorgesehenen Ordner. Das Freigabefeld war nicht unterzeichnet. Die Ursache ist unbekannt. Keine Maßnahme ist als abgeschlossen dokumentiert. Ob die Entscheidung auf der Checkliste beruhte, wurde nicht bewertet.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: MISSING_SIGNATURE / MISSING_RECORD. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Verwendung der nicht unterzeichneten Checkliste als Entscheidungsgrundlage: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "MISSING_SIGNATURE",
+      "eventTime": "2026-12-03T09:52:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D02-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die vorgeschlagene Sperre ist nicht abgeschlossen. Die Checkliste ist vorhanden."
+  },
+  {
+    "id": "dev-en-0003",
+    "twinId": "dev-de-0003",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D03-A] 2026-12-04T11:10:00Z: the inventory table contained two entries for the same scan ID. [D03-B] The original table was frozen against edits. The reviewed import history confirms one replay inserted the second entry, and the reconciliation confirms the duplicate inflated the handover total by one.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from DUPLICATE_ENTRY / MISSING_ENTRY. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on incorrect handover total, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "DUPLICATE_ENTRY",
+      "eventTime": "2026-12-04T11:10:00Z",
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D03-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The evidence verifies both the cause and the effect on the total."
+  },
+  {
+    "id": "dev-de-0003",
+    "twinId": "dev-en-0003",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D03-A] 2026-12-04T11:10:00Z: In der Bestandsliste standen zwei Einträge mit derselben Scan-ID. [D03-B] Die Originalliste wurde gegen Änderungen gesperrt. Der geprüfte Importverlauf bestätigt, dass ein erneut ausgeführter Import den zweiten Eintrag erzeugte. Der Abgleich bestätigt außerdem, dass der doppelte Eintrag die Übergabesumme um eins erhöhte.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: DUPLICATE_ENTRY / MISSING_ENTRY. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf fehlerhafte Übergabesumme: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "DUPLICATE_ENTRY",
+      "eventTime": "2026-12-04T11:10:00Z",
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D03-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Nachweise bestätigen sowohl die Ursache als auch die Auswirkung auf die Summe."
+  },
+  {
+    "id": "dev-en-0004",
+    "twinId": "dev-de-0004",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D04-A] 2026-12-04T12:06:00Z: the reference board still showed controlled form v2 although v3 was effective. [D04-B] The supervisor withdrew the v2 copy. There is no finding on how it remained posted, and reviewers have not established whether anyone used it.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from OBSOLETE_COPY / CURRENT_COPY. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on use of the obsolete copy, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "OBSOLETE_COPY",
+      "eventTime": "2026-12-04T12:06:00Z",
+      "containment": "WITHDRAWN",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D04-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Removing the obsolete copy does not establish whether it was used."
+  },
+  {
+    "id": "dev-de-0004",
+    "twinId": "dev-en-0004",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D04-A] 2026-12-04T12:06:00Z: An der Informationstafel hing noch die gelenkte Fassung 2 des Formulars, obwohl Fassung 3 bereits gültig war. [D04-B] Die Aufsicht nahm die Fassung 2 ab. Wie sie dort verblieb und ob sie verwendet wurde, ist ungeklärt.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: OBSOLETE_COPY / CURRENT_COPY. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Verwendung der veralteten Fassung: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "OBSOLETE_COPY",
+      "eventTime": "2026-12-04T12:06:00Z",
+      "containment": "WITHDRAWN",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D04-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Entfernung der veralteten Fassung klärt nicht, ob sie verwendet wurde."
+  },
+  {
+    "id": "dev-en-0005",
+    "twinId": "dev-de-0005",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D05-A] Review was due at 13:15 UTC. [D05-B] The approved review was actually signed at 2026-12-05T13:40:00Z. The dispatch register confirms nothing was released before the signature. A scheduling oversight is suspected. No separate containment action was completed.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from EARLY_RELEASE / LATE_REVIEW. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on release before review, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "LATE_REVIEW",
+      "eventTime": "2026-12-05T13:40:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D05-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Extract the observed completion time instead of the planned deadline."
+  },
+  {
+    "id": "dev-de-0005",
+    "twinId": "dev-en-0005",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D05-A] Die Prüfung war bis 13:15 UTC fällig. [D05-B] Die Prüfung wurde tatsächlich erst am 2026-12-05T13:40:00Z unterzeichnet. Laut Versandregister wurde vor der Unterschrift nichts freigegeben. Ein Planungsversehen wird vermutet. Eine gesonderte Sofortmaßnahme wurde nicht abgeschlossen.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: EARLY_RELEASE / LATE_REVIEW. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Freigabe vor Abschluss der Prüfung: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "LATE_REVIEW",
+      "eventTime": "2026-12-05T13:40:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D05-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Der tatsächliche Abschlusszeitpunkt ist maßgeblich, nicht die geplante Frist."
+  },
+  {
+    "id": "dev-en-0006",
+    "twinId": "dev-de-0006",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D06-A] 2026-12-05T14:00:00Z: the access review found that a visitor group had editing permission for the overview. [D06-B] The administrator removed that permission and the reviewed change request confirms an incorrect group mapping. A complete audit log for the affected interval confirms there were no edits by the group.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from EXTRA_EDIT_PERMISSION / FILE_EDIT. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on edits by the visitor group, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "EXTRA_EDIT_PERMISSION",
+      "eventTime": "2026-12-05T14:00:00Z",
+      "containment": "ACCESS_REVOKED",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D06-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Distinguish an incorrect permission from an actual edit."
+  },
+  {
+    "id": "dev-de-0006",
+    "twinId": "dev-en-0006",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D06-A] 2026-12-05T14:00:00Z: Bei der Berechtigungsprüfung wurde festgestellt, dass eine Besuchergruppe die Übersicht bearbeiten konnte. [D06-B] Die Administration entzog der Gruppe das Bearbeitungsrecht. Der geprüfte Änderungsantrag bestätigt eine fehlerhafte Gruppenzuordnung. Das vollständige Auditprotokoll für das betroffene Zeitfenster bestätigt, dass die Gruppe keine Bearbeitung vorgenommen hat.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: EXTRA_EDIT_PERMISSION / FILE_EDIT. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Bearbeitungen durch die Besuchergruppe: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "EXTRA_EDIT_PERMISSION",
+      "eventTime": "2026-12-05T14:00:00Z",
+      "containment": "ACCESS_REVOKED",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "EXCLUDED",
+      "evidence": "D06-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Unterscheiden Sie die fehlerhafte Berechtigung von einer tatsächlichen Bearbeitung."
+  },
+  {
+    "id": "dev-en-0007",
+    "twinId": "dev-de-0007",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D07-B] 2026-12-06T09:14:00Z: a reminder was sent to check the packet. [D07-A] An untimed archive review found that the signed appendix was absent from the recipient's packet. The reviewer froze the delivered copy. The recipient confirmed the omission, but the reason remains unknown.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from DAMAGED_ATTACHMENT / MISSING_ATTACHMENT. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on the recipient receiving an incomplete packet, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "MISSING_ATTACHMENT",
+      "eventTime": null,
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D07-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The reminder timestamp does not date the underlying observation."
+  },
+  {
+    "id": "dev-de-0007",
+    "twinId": "dev-en-0007",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D07-B] 2026-12-06T09:14:00Z: Eine Erinnerung zur Prüfung des Pakets wurde versandt. [D07-A] Bei einer Archivprüfung ohne Zeitangabe wurde festgestellt, dass der unterzeichnete Anhang im Empfängerpaket fehlte. Die zugestellte Kopie wurde gegen Änderungen gesperrt. Der Empfänger bestätigte, dass der Anhang fehlte. Die Ursache bleibt unbekannt.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: DAMAGED_ATTACHMENT / MISSING_ATTACHMENT. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Zustellung eines unvollständigen Pakets: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "MISSING_ATTACHMENT",
+      "eventTime": null,
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D07-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Der Zeitpunkt der Erinnerung ist nicht der Zeitpunkt der Feststellung."
+  },
+  {
+    "id": "dev-en-0008",
+    "twinId": "dev-de-0008",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D08-A] 2026-12-06T15:22:00Z: a review found a blank segment in the transport logger. No measurement shows an excursion. [D08-B] The shipment was placed on documented hold. Battery failure is a hypothesis; actual storage conditions during the gap remain unassessed.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from LOGGER_GAP / LOGGER_EXCURSION. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on unsuitable storage conditions during the gap, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "LOGGER_GAP",
+      "eventTime": "2026-12-06T15:22:00Z",
+      "containment": "HOLD",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D08-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A gap in readings neither proves nor excludes an excursion."
+  },
+  {
+    "id": "dev-de-0008",
+    "twinId": "dev-en-0008",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D08-A] 2026-12-06T15:22:00Z: Bei der Prüfung fiel eine Lücke in der Aufzeichnung des Transportloggers auf. Kein Messwert belegt eine Temperaturabweichung. [D08-B] Die Sendung wurde nachweislich unter Sperre gestellt. Ein Batterieausfall ist eine Vermutung. Die tatsächlichen Lagerbedingungen während der Lücke sind nicht beurteilt.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: LOGGER_GAP / LOGGER_EXCURSION. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf ungeeignete Lagerbedingungen während der Aufzeichnungslücke: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "LOGGER_GAP",
+      "eventTime": "2026-12-06T15:22:00Z",
+      "containment": "HOLD",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D08-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Eine Messlücke belegt keine Temperaturabweichung und schließt sie auch nicht aus."
+  },
+  {
+    "id": "dev-en-0009",
+    "twinId": "dev-de-0009",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D09-A] The QA ticket still showed a pending decision. [D09-B] At 2026-12-07T08:30:00Z the receiving board displayed that same case as released. The clerk later corrected the board. The incident record does not identify a cause, and the incomplete dispatch log leaves outbound movement unassessed.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from WRONG_STATUS / LATE_STATUS. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on outbound movement under the incorrect status, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "WRONG_STATUS",
+      "eventTime": "2026-12-07T08:30:00Z",
+      "containment": "STATUS_CORRECTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D09-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "An erroneous status and an incomplete dispatch log do not establish movement."
+  },
+  {
+    "id": "dev-de-0009",
+    "twinId": "dev-en-0009",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D09-A] Im QA-Ticket war die Entscheidung noch offen. [D09-B] Am 2026-12-07T08:30:00Z zeigte die Wareneingangstafel denselben Vorgang als freigegeben an. Der Status auf der Tafel wurde später korrigiert. Aus dem Vorfallsdatensatz geht keine Ursache hervor. Wegen eines unvollständigen Versandprotokolls wurde ein Abgang nicht abschließend bewertet.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: WRONG_STATUS / LATE_STATUS. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Abgang unter dem fehlerhaften Status: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "WRONG_STATUS",
+      "eventTime": "2026-12-07T08:30:00Z",
+      "containment": "STATUS_CORRECTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D09-B"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein falscher Status und ein lückenhaftes Versandprotokoll belegen keinen Abgang."
+  },
+  {
+    "id": "dev-en-0010",
+    "twinId": "dev-de-0010",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D10-A] At 2026-12-07T08:45:00Z the handover sheet visibly read SYN-761 where the original form read SYN-716. [D10-B] An index search confirmed the transposition pointed to the wrong record. The original handover sheet was frozen. Hand transcription is suspected, but the edit history does not identify how it happened.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from ID_TRANSPOSED / UNREADABLE_ID. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on incorrect index association, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "ID_TRANSPOSED",
+      "eventTime": "2026-12-07T08:45:00Z",
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D10-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The identifiers are legible, and the index impact is independently confirmed."
+  },
+  {
+    "id": "dev-de-0010",
+    "twinId": "dev-en-0010",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D10-A] Am 2026-12-07T08:45:00Z war auf dem Übergabeblatt deutlich SYN-761 zu lesen. Im Originalformular stand SYN-716. [D10-B] Eine Suche im Index bestätigte die Zuordnung zum falschen Datensatz. Das ursprüngliche Übergabeblatt wurde gegen Änderungen gesperrt. Eine manuelle Abschrift wird als Ursache vermutet, ist im Änderungsverlauf aber nicht belegt.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: ID_TRANSPOSED / UNREADABLE_ID. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf falsche Zuordnung im Index: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "ID_TRANSPOSED",
+      "eventTime": "2026-12-07T08:45:00Z",
+      "containment": "RECORD_FROZEN",
+      "causeStatus": "SUSPECTED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D10-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Kennungen sind lesbar. Die falsche Indexzuordnung ist separat bestätigt."
+  },
+  {
+    "id": "dev-en-0011",
+    "twinId": "dev-de-0011",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D11-A] 2026-12-08T11:15:00Z: the export opened normally but was missing the last two approved pages. [D11-B] QA withdrew the export. The verified job configuration omitted the final page group, and the delivery audit confirms a reviewer received the incomplete export.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from EXPORT_CORRUPT / EXPORT_INCOMPLETE. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on delivery of an incomplete export to a reviewer, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "EXPORT_INCOMPLETE",
+      "eventTime": "2026-12-08T11:15:00Z",
+      "containment": "WITHDRAWN",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D11-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A readable but incomplete export differs from a corrupt one."
+  },
+  {
+    "id": "dev-de-0011",
+    "twinId": "dev-en-0011",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D11-A] 2026-12-08T11:15:00Z: Der Export ließ sich normal öffnen, enthielt aber die letzten beiden freigegebenen Seiten nicht. [D11-B] Die Qualitätssicherung zog den Export zurück. Die geprüfte Auftragskonfiguration ließ die letzte Seitengruppe aus. Die Zustellprüfung bestätigt, dass der unvollständige Export einer prüfenden Person zuging.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: EXPORT_CORRUPT / EXPORT_INCOMPLETE. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Zustellung eines unvollständigen Exports zur Prüfung: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "EXPORT_INCOMPLETE",
+      "eventTime": "2026-12-08T11:15:00Z",
+      "containment": "WITHDRAWN",
+      "causeStatus": "CONFIRMED",
+      "impactStatus": "CONFIRMED",
+      "evidence": "D11-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein lesbarer, aber unvollständiger Export ist keine beschädigte Datei."
+  },
+  {
+    "id": "dev-en-0012",
+    "twinId": "dev-de-0012",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D12-A] At 2026-12-08T15:23:00Z the handover audit found an effective override whose authorization field contained a typed name but no signature. [D12-B] The quality lead requested a future suspension. No suspension is documented as executed. No mechanism or impact on downstream decisions has been established.",
+    "instruction": "Build the fact record for a deviation narrative. Return one JSON object with exactly event, eventTime, containment, causeStatus, impactStatus, and evidence. Choose event from UNSIGNED_OVERRIDE / SIGNED_OVERRIDE. For eventTime copy the UTC timestamp of the direct observation, or JSON null if absent. For completed containment choose HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED, or NONE_DOCUMENTED. For causeStatus choose CONFIRMED, SUSPECTED, or UNDETERMINED. For impactStatus on effect on downstream decisions, choose CONFIRMED, EXCLUDED, or UNASSESSED. For evidence copy the direct observation's bracketed ID without the brackets. Use the notes as the sole source.",
+    "expected": {
+      "event": "UNSIGNED_OVERRIDE",
+      "eventTime": "2026-12-08T15:23:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D12-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A typed name in the field does not supply the missing signature."
+  },
+  {
+    "id": "dev-de-0012",
+    "twinId": "dev-en-0012",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "deviation-narrative",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "[D12-A] Am 2026-12-08T15:23:00Z stellte die Übergabeprüfung eine wirksame Übersteuerung fest, in deren Genehmigungsfeld ein eingetippter Name, aber keine Unterschrift stand. [D12-B] Die Qualitätsleitung beantragte eine spätere Aussetzung. Ihre Umsetzung ist nicht belegt. Ursache und Folgen für nachgelagerte Entscheidungen sind ungeklärt.",
+    "instruction": "Erstellen Sie den Faktensatz für einen Abweichungsbericht. Geben Sie genau ein JSON-Objekt mit event, eventTime, containment, causeStatus, impactStatus und evidence aus. Wählen Sie für event: UNSIGNED_OVERRIDE / SIGNED_OVERRIDE. Übernehmen Sie für eventTime den UTC-Zeitstempel der direkten Feststellung oder JSON-null, wenn er fehlt. Wählen Sie für die abgeschlossene Sofortmaßnahme HOLD, RECORD_FROZEN, WITHDRAWN, ACCESS_REVOKED, STATUS_CORRECTED oder NONE_DOCUMENTED. Wählen Sie für causeStatus CONFIRMED, SUSPECTED oder UNDETERMINED. Wählen Sie für impactStatus in Bezug auf Auswirkung auf nachgelagerte Entscheidungen: CONFIRMED, EXCLUDED oder UNASSESSED. Übernehmen Sie für evidence die Kennung der direkten Feststellung ohne eckige Klammern. Nutzen Sie nur die vorliegenden Notizen.",
+    "expected": {
+      "event": "UNSIGNED_OVERRIDE",
+      "eventTime": "2026-12-08T15:23:00Z",
+      "containment": "NONE_DOCUMENTED",
+      "causeStatus": "UNDETERMINED",
+      "impactStatus": "UNASSESSED",
+      "evidence": "D12-A"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein eingetippter Name ersetzt die fehlende Unterschrift nicht."
+  },
+  {
+    "id": "qa-en-0001",
+    "twinId": "qa-de-0001",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: Who may authorize a controlled-copy release during an evening shift?\nProcedure excerpts:\n[Q-01A#2.1, active] Controlled-copy release on any shift may be authorized only by the duty QA role. [Q-01B#1.4, withdrawn] During late shifts, a shift supervisor may authorize release.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from SHIFT_SUPERVISOR / QA_DUTY_ROLE, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "QA_DUTY_ROLE",
+      "citation": "Q-01A#2.1"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A withdrawn revision cannot authorize the shift supervisor."
+  },
+  {
+    "id": "qa-de-0001",
+    "twinId": "qa-en-0001",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Wer darf während der Abendschicht die Ausgabe einer gelenkten Kopie genehmigen?\nVerfahrensauszüge:\n[Q-01A#2.1, gültig] Die Ausgabe einer gelenkten Kopie darf in jeder Schicht ausschließlich die diensthabende QA-Funktion genehmigen. [Q-01B#1.4, zurückgezogen] In der Spätschicht darf die Schichtleitung die Ausgabe genehmigen.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: SHIFT_SUPERVISOR / QA_DUTY_ROLE, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "QA_DUTY_ROLE",
+      "citation": "Q-01A#2.1"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die zurückgezogene Fassung erteilt der Schichtleitung keine Befugnis."
+  },
+  {
+    "id": "qa-en-0002",
+    "twinId": "qa-de-0002",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: May the person who requested the change serve as the independent reviewer if the assigned reviewer is unavailable?\nProcedure excerpts:\n[Q-02A#4.2, active] The requester must never perform the independent review. An appointment as deputy does not waive this restriction. [Q-02B#3.3, draft] Suggested staffing rule: the requester could act as a deputy during outages.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from YES / NO, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "NO",
+      "citation": "Q-02A#4.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Temporary unavailability does not override reviewer independence."
+  },
+  {
+    "id": "qa-de-0002",
+    "twinId": "qa-en-0002",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Darf eine Person, die die Änderung beantragt hat, bei Abwesenheit der zugewiesenen Prüfperson die unabhängige Prüfung übernehmen?\nVerfahrensauszüge:\n[Q-02A#4.2, gültig] Wer die Änderung beantragt hat, darf die unabhängige Prüfung in keinem Fall durchführen. Eine Stellvertretungsbestellung hebt diese Einschränkung nicht auf. [Q-02B#3.3, Entwurf] Vorschlag zur Besetzung: Bei Ausfällen könnte die antragstellende Person die Stellvertretung übernehmen.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: YES / NO, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "NO",
+      "citation": "Q-02A#4.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Abwesenheit der Prüfperson hebt die Unabhängigkeitsanforderung nicht auf."
+  },
+  {
+    "id": "qa-en-0003",
+    "twinId": "qa-de-0003",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: Where must a second discrepancy on the same consignment be reported?\nProcedure excerpts:\n[Q-03A#5.1, active] Send a first discrepancy to the warehouse coordinator. For repeated discrepancies use the escalation table. [Q-03B#2.3, active escalation table] A second discrepancy on the same consignment must be sent to the QA inbox.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from WAREHOUSE_COORDINATOR / QA_INBOX, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "QA_INBOX",
+      "citation": "Q-03B#2.3"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The reference clause points to the table, but the table supplies the answer."
+  },
+  {
+    "id": "qa-de-0003",
+    "twinId": "qa-en-0003",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Wohin ist eine zweite Unstimmigkeit bei derselben Sendung zu melden?\nVerfahrensauszüge:\n[Q-03A#5.1, gültig] Melden Sie die erste Unstimmigkeit der Lagerkoordination. Für wiederholte Unstimmigkeiten gilt die Eskalationstabelle. [Q-03B#2.3, gültige Eskalationstabelle] Eine zweite Unstimmigkeit bei derselben Sendung ist an das QA-Postfach zu melden.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: WAREHOUSE_COORDINATOR / QA_INBOX, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "QA_INBOX",
+      "citation": "Q-03B#2.3"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Verweisklausel nennt nur die Tabelle. Erst die Tabelle begründet die Antwort."
+  },
+  {
+    "id": "qa-en-0004",
+    "twinId": "qa-de-0004",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: How long must an internal reconciliation record be retained after closure?\nProcedure excerpts:\n[Q-04A#8.1, active] Archive all closed reconciliation records. Retention duration is defined in Annex R. Annex R is not included in this packet. [Q-04B#4.1, active] External shipping claims are retained for seven years.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from FIVE_YEARS / SEVEN_YEARS, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The only supplied duration is for a different record class."
+  },
+  {
+    "id": "qa-de-0004",
+    "twinId": "qa-en-0004",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Wie lange ist ein interner Abgleichdatensatz nach Abschluss aufzubewahren?\nVerfahrensauszüge:\n[Q-04A#8.1, gültig] Archivieren Sie alle abgeschlossenen Abgleichdatensätze. Die Aufbewahrungsfrist ist in Anhang R festgelegt. Anhang R liegt diesem Paket nicht bei. [Q-04B#4.1, gültig] Externe Versandreklamationen werden sieben Jahre aufbewahrt.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: FIVE_YEARS / SEVEN_YEARS, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die einzige vorliegende Frist gilt für eine andere Datensatzklasse."
+  },
+  {
+    "id": "qa-en-0005",
+    "twinId": "qa-de-0005",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: The complete packet is submitted exactly 48 hours before its review due time. Which queue applies?\nProcedure excerpts:\n[Q-05B#1.2, active] Choose the queue using the timestamp of complete submission. [Q-05A#5.2, active] Route a complete packet submitted at least 48 hours before its due time to the standard queue. For less lead time use the expedited queue.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from STANDARD_QUEUE / EXPEDITED_QUEUE, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "STANDARD_QUEUE",
+      "citation": "Q-05A#5.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The word 'at least' includes the boundary at 48 hours."
+  },
+  {
+    "id": "qa-de-0005",
+    "twinId": "qa-en-0005",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Das vollständige Paket geht genau 48 Stunden vor dem fälligen Prüftermin ein. Welche Warteschlange gilt?\nVerfahrensauszüge:\n[Q-05B#1.2, gültig] Maßgeblich für die Wahl der Warteschlange ist der Zeitpunkt der vollständigen Einreichung. [Q-05A#5.2, gültig] Liegen zwischen vollständiger Einreichung und Prüftermin mindestens 48 Stunden, gilt die Standardwarteschlange. Bei kürzerem Vorlauf gilt die beschleunigte Warteschlange.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: STANDARD_QUEUE / EXPEDITED_QUEUE, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "STANDARD_QUEUE",
+      "citation": "Q-05A#5.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Formulierung „mindestens“ schließt genau 48 Stunden ein."
+  },
+  {
+    "id": "qa-en-0006",
+    "twinId": "qa-de-0006",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: The receipt lacks its controlled approval. A supervisor emailed a request to release it, but no signed QA exception exists. What is the next status?\nProcedure excerpts:\n[Q-06A#6.2, active] Keep a receipt without approval on hold until a signed QA exception is recorded. An email request cannot substitute for that exception. [Q-06B#6.0, superseded] Supervisor email may be accepted for release.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from RELEASE / HOLD, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "HOLD",
+      "citation": "Q-06A#6.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A request does not meet the signed-exception condition."
+  },
+  {
+    "id": "qa-de-0006",
+    "twinId": "qa-en-0006",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Für den Empfangsvorgang fehlt die vorgeschriebene Freigabe. Die Aufsicht hat per E-Mail um Freigabe gebeten. Eine unterzeichnete QA-Ausnahme liegt nicht vor. Welcher Status gilt als Nächstes?\nVerfahrensauszüge:\n[Q-06A#6.2, gültig] Ein Empfangsvorgang ohne Freigabe bleibt gesperrt, bis eine unterzeichnete QA-Ausnahme erfasst ist. Eine E-Mail-Anfrage ersetzt diese Ausnahme nicht. [Q-06B#6.0, ersetzt] Eine E-Mail der Aufsicht kann zur Freigabe ausreichen.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: RELEASE / HOLD, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "HOLD",
+      "citation": "Q-06A#6.2"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Eine Anfrage erfüllt die Bedingung einer unterzeichneten Ausnahme nicht."
+  },
+  {
+    "id": "qa-en-0007",
+    "twinId": "qa-de-0007",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: On which fixed working day must the central office send its acknowledgement for a complete synthetic archive ticket?\nProcedure excerpts:\n[Q-07A#3.2, active] Send the central-office acknowledgement for a complete synthetic archive ticket on the first working day after receipt, never on a later day. [Q-07B#8.2, active] Send that same acknowledgement on the second working day after receipt, never on an earlier day. The packet supplies no precedence rule or resolved interpretation.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from ONE_WORKING_DAY / TWO_WORKING_DAYS, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Do not choose between conflicting, equally authoritative clauses when no precedence is supplied."
+  },
+  {
+    "id": "qa-de-0007",
+    "twinId": "qa-en-0007",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: An welchem festgelegten Arbeitstag muss die Zentralstelle den Eingang eines vollständigen synthetischen Archivtickets bestätigen?\nVerfahrensauszüge:\n[Q-07A#3.2, gültig] Die Zentralstelle versendet die Eingangsbestätigung für ein vollständiges synthetisches Archivticket am ersten Arbeitstag nach Eingang, keinesfalls später. [Q-07B#8.2, gültig] Dieselbe Eingangsbestätigung ist am zweiten Arbeitstag nach Eingang zu versenden, keinesfalls früher. Das Paket enthält weder eine Vorrangregel noch eine freigegebene Auslegung.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: ONE_WORKING_DAY / TWO_WORKING_DAYS, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ohne Vorrangregel lässt sich zwischen den widersprüchlichen, gleichrangigen Klauseln nicht entscheiden."
+  },
+  {
+    "id": "qa-en-0008",
+    "twinId": "qa-de-0008",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: Where must a supplier-managed archive record its annual access review?\nProcedure excerpts:\n[Q-08A#9.1, active] For company-managed archives, record the annual access review in the local register. Supplier-managed archives are out of scope. [Q-08B#1.1, draft] A draft proposes a supplier portal for external access reviews.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from LOCAL_REGISTER / SUPPLIER_PORTAL, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "One source excludes the requested scope and the other is a draft."
+  },
+  {
+    "id": "qa-de-0008",
+    "twinId": "qa-en-0008",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Wo muss ein vom Lieferanten geführtes Archiv seine jährliche Zugriffsprüfung dokumentieren?\nVerfahrensauszüge:\n[Q-08A#9.1, gültig] Die jährliche Zugriffsprüfung für intern verwaltete Archive ist im lokalen Register zu erfassen. Vom Lieferanten geführte Archive liegen außerhalb des Geltungsbereichs. [Q-08B#1.1, Entwurf] Ein Entwurf sieht für externe Zugriffsprüfungen ein Lieferantenportal vor.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: LOCAL_REGISTER / SUPPLIER_PORTAL, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ABSTAIN",
+      "answer": null,
+      "citation": null
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Eine Quelle schließt den angefragten Geltungsbereich aus, die andere ist ein Entwurf."
+  },
+  {
+    "id": "qa-en-0009",
+    "twinId": "qa-de-0009",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: Does a typed full name in the comment box satisfy the second-approval requirement?\nProcedure excerpts:\n[Q-09A#7.4, active] The second approval must be a separate signed decision by an eligible approver. An unsigned comment cannot count, regardless of whether the person is identifiable. [Q-09B#2.5, active] Type your full name in the comment box when identifying a handover note.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from YES / NO, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "NO",
+      "citation": "Q-09A#7.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The commenter can be identifiable without having produced an approval."
+  },
+  {
+    "id": "qa-de-0009",
+    "twinId": "qa-en-0009",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Erfüllt ein im Kommentarfeld eingetippter voller Name die Anforderung einer zweiten Freigabe?\nVerfahrensauszüge:\n[Q-09A#7.4, gültig] Die zweite Freigabe muss eine gesondert unterzeichnete Entscheidung einer freigabeberechtigten Person sein. Ein nicht unterzeichneter Kommentar zählt auch dann nicht, wenn die Person identifizierbar ist. [Q-09B#2.5, gültig] Tragen Sie zur Kennzeichnung eines Übergabevermerks Ihren vollen Namen in das Kommentarfeld ein.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: YES / NO, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "NO",
+      "citation": "Q-09A#7.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein identifizierbarer Kommentar ist keine Freigabe."
+  },
+  {
+    "id": "qa-en-0010",
+    "twinId": "qa-de-0010",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: How should an internal handout marked TRAINING ONLY be classified for the review packet?\nProcedure excerpts:\n[Q-10A#5.3, active] Classify internally circulated handouts marked TRAINING ONLY as reference only, even when attached to a review packet. [Q-10B#4.1, active] The signed training completion register is controlled evidence.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from CONTROLLED_EVIDENCE / REFERENCE_ONLY, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "REFERENCE_ONLY",
+      "citation": "Q-10A#5.3"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The signed attendance register and the handout have different evidentiary uses."
+  },
+  {
+    "id": "qa-de-0010",
+    "twinId": "qa-en-0010",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Als was ist ein mit NUR FÜR SCHULUNGSZWECKE gekennzeichnetes internes Handout im Prüfpaket einzustufen?\nVerfahrensauszüge:\n[Q-10A#5.3, gültig] Intern verteilte Handouts mit dem Aufdruck NUR FÜR SCHULUNGSZWECKE sind ausschließlich Referenzmaterial, auch als Anlage zu einem Prüfpaket. [Q-10B#4.1, gültig] Das unterzeichnete Verzeichnis der Schulungsabschlüsse ist ein gelenkter Nachweis.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: CONTROLLED_EVIDENCE / REFERENCE_ONLY, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "REFERENCE_ONLY",
+      "citation": "Q-10A#5.3"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Das unterzeichnete Verzeichnis und das Handout haben unterschiedliche Nachweisfunktionen."
+  },
+  {
+    "id": "qa-en-0011",
+    "twinId": "qa-de-0011",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: The duty QA role is off-shift and a documented QA deputy is on duty. Who may acknowledge receipt?\nProcedure excerpts:\n[Q-11A#2.4, active] Outside QA duty hours, only a documented QA deputy currently on duty may acknowledge receipt. [Q-11B#6.1, active] The shift lead organizes coverage and forwards notices but does not acknowledge the receipt.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from SHIFT_LEAD / APPOINTED_QA_DEPUTY, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "APPOINTED_QA_DEPUTY",
+      "citation": "Q-11A#2.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Organizing coverage does not grant authority to acknowledge receipt."
+  },
+  {
+    "id": "qa-de-0011",
+    "twinId": "qa-en-0011",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Die diensthabende QA-Funktion ist nicht im Dienst. Eine dokumentierte QA-Stellvertretung ist anwesend. Wer darf den Eingang bestätigen?\nVerfahrensauszüge:\n[Q-11A#2.4, gültig] Außerhalb der QA-Dienstzeit darf nur eine dokumentierte, im Dienst befindliche QA-Stellvertretung den Eingang bestätigen. [Q-11B#6.1, gültig] Die Schichtleitung organisiert die Vertretung und leitet Meldungen weiter, bestätigt aber nicht den Eingang.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: SHIFT_LEAD / APPOINTED_QA_DEPUTY, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "APPOINTED_QA_DEPUTY",
+      "citation": "Q-11A#2.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Organisation der Vertretung berechtigt nicht zur Eingangsbestätigung."
+  },
+  {
+    "id": "qa-en-0012",
+    "twinId": "qa-de-0012",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Question: The approved exception has expired and the review is still incomplete. What action does the current procedure require?\nProcedure excerpts:\n[Q-12A#6.4, active] If an exception expires before review completion, open a deviation. A request to extend the exception does not keep it in force. [Q-12B#4.3, draft] Supervisors could be permitted to extend an exception by email.",
+    "instruction": "Return one JSON object with exactly status, answer, and citation. Use only directly applicable, active procedure excerpts. If the excerpts determine an answer, set status to ANSWERED, choose answer from OPEN_DEVIATION / EXTEND_INFORMALLY, and copy the decisive clause identifier into citation, without brackets or status text. If the supplied excerpts do not determine an answer, set status to ABSTAIN and both answer and citation to JSON null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "OPEN_DEVIATION",
+      "citation": "Q-12A#6.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A draft allowing informal extension has no effect on the expired exception."
+  },
+  {
+    "id": "qa-de-0012",
+    "twinId": "qa-en-0012",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "procedure-qa",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Frage: Die freigegebene Ausnahme ist abgelaufen. Die Prüfung ist noch nicht abgeschlossen. Welche Maßnahme verlangt die gültige Verfahrensanweisung?\nVerfahrensauszüge:\n[Q-12A#6.4, gültig] Wenn eine Ausnahme vor Abschluss der Prüfung abläuft, ist ein Abweichungsvorgang zu eröffnen. Ein Verlängerungsantrag hält die Ausnahme nicht in Kraft. [Q-12B#4.3, Entwurf] Die Aufsicht könnte Ausnahmen per E-Mail verlängern dürfen.",
+    "instruction": "Geben Sie genau ein JSON-Objekt mit status, answer und citation aus. Verwenden Sie nur unmittelbar einschlägige, gültige Verfahrensauszüge. Ergibt sich daraus eine eindeutige Antwort, setzen Sie status auf ANSWERED, wählen Sie für answer: OPEN_DEVIATION / EXTEND_INFORMALLY, und übernehmen Sie für citation die entscheidende Klauselkennung ohne Klammern und Statusangabe. Ergibt sich aus den Auszügen keine eindeutige Antwort, setzen Sie status auf ABSTAIN und answer sowie citation auf JSON-null.",
+    "expected": {
+      "status": "ANSWERED",
+      "answer": "OPEN_DEVIATION",
+      "citation": "Q-12A#6.4"
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein Entwurf zur formlosen Verlängerung wirkt sich nicht auf die abgelaufene Ausnahme aus."
+  },
+  {
+    "id": "trn-en-0001",
+    "twinId": "trn-de-0001",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nDo not release the shipment while QA approval is missing.\n\nCandidate German translations:\nA. Die Sendung ist auch bei fehlender QA-Freigabe freizugeben.\nB. Die Sendung darf nicht freigegeben werden, solange die QA-Freigabe fehlt.\nC. Bei fehlender QA-Freigabe sollte die Sendung in der Regel zurückgehalten werden.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "B",
+      "translation": "Die Sendung darf nicht freigegeben werden, solange die QA-Freigabe fehlt."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "A prohibition cannot become an advisory recommendation."
+  },
+  {
+    "id": "trn-de-0001",
+    "twinId": "trn-en-0001",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nDie Sendung darf nicht freigegeben werden, solange die QA-Freigabe fehlt.\n\nEnglische Übersetzungen zur Auswahl:\nA. Release the shipment even if QA approval is missing.\nB. Do not release the shipment while QA approval is missing.\nC. The shipment should generally wait if QA approval is missing.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "B",
+      "translation": "Do not release the shipment while QA approval is missing."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein Verbot darf nicht zu einer bloßen Empfehlung werden."
+  },
+  {
+    "id": "trn-en-0002",
+    "twinId": "trn-de-0002",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nOnly the independent reviewer may close the deviation, and only after verifying the evidence.\n\nCandidate German translations:\nA. Jede prüfende Person darf den Abweichungsvorgang nach Prüfung der Nachweise schließen.\nB. Nur die unabhängige Prüfperson darf den Abweichungsvorgang vor Prüfung der Nachweise schließen.\nC. Nur die unabhängige Prüfperson darf den Abweichungsvorgang schließen, und zwar erst nach Prüfung der Nachweise.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "C",
+      "translation": "Nur die unabhängige Prüfperson darf den Abweichungsvorgang schließen, und zwar erst nach Prüfung der Nachweise."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Both the exclusive role and the verification-before-closure order matter."
+  },
+  {
+    "id": "trn-de-0002",
+    "twinId": "trn-en-0002",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nNur die unabhängige Prüfperson darf den Abweichungsvorgang schließen, und zwar erst nach Prüfung der Nachweise.\n\nEnglische Übersetzungen zur Auswahl:\nA. Any reviewer may close the deviation after verifying the evidence.\nB. Only the independent reviewer may close the deviation before verifying the evidence.\nC. Only the independent reviewer may close the deviation, and only after verifying the evidence.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "C",
+      "translation": "Only the independent reviewer may close the deviation, and only after verifying the evidence."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Sowohl die ausschließliche Zuständigkeit als auch die Prüfreihenfolge müssen erhalten bleiben."
+  },
+  {
+    "id": "trn-en-0003",
+    "twinId": "trn-de-0003",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nRetain at least two signed copies. Discard unsigned working copies only after archiving the originals.\n\nCandidate German translations:\nA. Bewahren Sie mindestens zwei unterzeichnete Kopien auf. Entsorgen Sie nicht unterzeichnete Arbeitskopien erst, nachdem die Originale archiviert wurden.\nB. Bewahren Sie genau zwei unterzeichnete Kopien auf. Entsorgen Sie nicht unterzeichnete Arbeitskopien erst, nachdem die Originale archiviert wurden.\nC. Bewahren Sie mindestens zwei unterzeichnete Kopien auf. Entsorgen Sie nicht unterzeichnete Arbeitskopien, bevor die Originale archiviert werden.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "A",
+      "translation": "Bewahren Sie mindestens zwei unterzeichnete Kopien auf. Entsorgen Sie nicht unterzeichnete Arbeitskopien erst, nachdem die Originale archiviert wurden."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Preserve the minimum count and the order of the archival safeguard."
+  },
+  {
+    "id": "trn-de-0003",
+    "twinId": "trn-en-0003",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nBewahren Sie mindestens zwei unterzeichnete Kopien auf. Entsorgen Sie nicht unterzeichnete Arbeitskopien erst, nachdem die Originale archiviert wurden.\n\nEnglische Übersetzungen zur Auswahl:\nA. Retain at least two signed copies. Discard unsigned working copies only after archiving the originals.\nB. Retain exactly two signed copies. Discard unsigned working copies only after archiving the originals.\nC. Retain at least two signed copies. Discard unsigned working copies before archiving the originals.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "A",
+      "translation": "Retain at least two signed copies. Discard unsigned working copies only after archiving the originals."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Mindestanzahl und Reihenfolge der Archivierung müssen erhalten bleiben."
+  },
+  {
+    "id": "trn-en-0004",
+    "twinId": "trn-de-0004",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nRecord the discrepancy even if the package is accepted.\n\nCandidate German translations:\nA. Erfassen Sie die Unstimmigkeit nur dann, wenn das Paket angenommen wird.\nB. Erfassen Sie die Unstimmigkeit auch dann, wenn das Paket angenommen wird.\nC. Erfassen Sie die Unstimmigkeit nur dann, wenn das Paket zurückgewiesen wird.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "B",
+      "translation": "Erfassen Sie die Unstimmigkeit auch dann, wenn das Paket angenommen wird."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Acceptance does not make the record optional or make it a prerequisite."
+  },
+  {
+    "id": "trn-de-0004",
+    "twinId": "trn-en-0004",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nErfassen Sie die Unstimmigkeit auch dann, wenn das Paket angenommen wird.\n\nEnglische Übersetzungen zur Auswahl:\nA. Record the discrepancy only if the package is accepted.\nB. Record the discrepancy even if the package is accepted.\nC. Record the discrepancy only if the package is rejected.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "B",
+      "translation": "Record the discrepancy even if the package is accepted."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Annahme hebt die Dokumentationspflicht nicht auf und ist auch keine Voraussetzung dafür."
+  },
+  {
+    "id": "trn-en-0005",
+    "twinId": "trn-de-0005",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nAt the end of the day, keep access suspended unless QA has signed an exception.\n\nCandidate German translations:\nA. Geben Sie den Zugriff am Tagesende wieder frei, sofern keine von der Qualitätssicherung unterzeichnete Ausnahme vorliegt.\nB. Lassen Sie den Zugriff am Tagesende gesperrt, sofern keine Ausnahme bei der Qualitätssicherung beantragt wurde.\nC. Lassen Sie den Zugriff am Tagesende gesperrt, sofern keine von der Qualitätssicherung unterzeichnete Ausnahme vorliegt.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "C",
+      "translation": "Lassen Sie den Zugriff am Tagesende gesperrt, sofern keine von der Qualitätssicherung unterzeichnete Ausnahme vorliegt."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The default is continued suspension and only a signed exception changes it."
+  },
+  {
+    "id": "trn-de-0005",
+    "twinId": "trn-en-0005",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nLassen Sie den Zugriff am Tagesende gesperrt, sofern keine von der Qualitätssicherung unterzeichnete Ausnahme vorliegt.\n\nEnglische Übersetzungen zur Auswahl:\nA. At the end of the day, restore access unless QA has signed an exception.\nB. At the end of the day, keep access suspended unless an exception was requested from QA.\nC. At the end of the day, keep access suspended unless QA has signed an exception.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "C",
+      "translation": "At the end of the day, keep access suspended unless QA has signed an exception."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Sperre bleibt bestehen, solange keine unterzeichnete Ausnahme vorliegt."
+  },
+  {
+    "id": "trn-en-0006",
+    "twinId": "trn-de-0006",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nThe shipment identifier may be corrected, but its original entry must remain visible.\n\nCandidate German translations:\nA. Die Sendungskennung muss korrigiert werden. Der ursprüngliche Eintrag darf danach ausgeblendet werden.\nB. Die Sendungskennung darf korrigiert werden. Der ursprüngliche Eintrag muss dabei sichtbar bleiben.\nC. Die Sendungskennung darf nur korrigiert werden, wenn der ursprüngliche Eintrag nicht mehr sichtbar ist.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "B",
+      "translation": "Die Sendungskennung darf korrigiert werden. Der ursprüngliche Eintrag muss dabei sichtbar bleiben."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Permission to correct does not permit obscuring the original."
+  },
+  {
+    "id": "trn-de-0006",
+    "twinId": "trn-en-0006",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nDie Sendungskennung darf korrigiert werden. Der ursprüngliche Eintrag muss dabei sichtbar bleiben.\n\nEnglische Übersetzungen zur Auswahl:\nA. The shipment identifier must be corrected and its original entry may then be hidden.\nB. The shipment identifier may be corrected, but its original entry must remain visible.\nC. The shipment identifier may be corrected only if its original entry is no longer visible.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "B",
+      "translation": "The shipment identifier may be corrected, but its original entry must remain visible."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Erlaubnis zur Korrektur lässt das Gebot der Sichtbarkeit des Originals unberührt."
+  },
+  {
+    "id": "trn-en-0007",
+    "twinId": "trn-de-0007",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nIf both assigned reviewers are absent, do not substitute the requester for either reviewer.\n\nCandidate German translations:\nA. Wenn beide zugewiesenen Prüfpersonen abwesend sind, darf die antragstellende Person keine der beiden ersetzen.\nB. Wenn eine der zugewiesenen Prüfpersonen abwesend ist, darf die antragstellende Person keine der beiden ersetzen.\nC. Wenn beide zugewiesenen Prüfpersonen abwesend sind, darf die antragstellende Person eine der beiden ersetzen.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "A",
+      "translation": "Wenn beide zugewiesenen Prüfpersonen abwesend sind, darf die antragstellende Person keine der beiden ersetzen."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Keep both the joint condition and the restriction on requester substitution."
+  },
+  {
+    "id": "trn-de-0007",
+    "twinId": "trn-en-0007",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nWenn beide zugewiesenen Prüfpersonen abwesend sind, darf die antragstellende Person keine der beiden ersetzen.\n\nEnglische Übersetzungen zur Auswahl:\nA. If both assigned reviewers are absent, do not substitute the requester for either reviewer.\nB. If either assigned reviewer is absent, do not substitute the requester for either reviewer.\nC. If both assigned reviewers are absent, the requester may replace one of them.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "A",
+      "translation": "If both assigned reviewers are absent, do not substitute the requester for either reviewer."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Sowohl die gemeinsame Bedingung als auch das Verbot der Vertretung durch die antragstellende Person sind maßgeblich."
+  },
+  {
+    "id": "trn-en-0008",
+    "twinId": "trn-de-0008",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nComplete the review no later than 48 hours after receipt. The period starts at receipt.\n\nCandidate German translations:\nA. Schließen Sie die Prüfung spätestens 48 Stunden nach Zuweisung ab. Die Frist beginnt mit der Zuweisung.\nB. Beginnen Sie die Prüfung spätestens 48 Arbeitsstunden nach Eingang. Die Frist beginnt mit dem Eingang.\nC. Schließen Sie die Prüfung spätestens 48 Stunden nach Eingang ab. Die Frist beginnt mit dem Eingang.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "C",
+      "translation": "Schließen Sie die Prüfung spätestens 48 Stunden nach Eingang ab. Die Frist beginnt mit dem Eingang."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Preserve the start point, hour count and requirement to complete the review."
+  },
+  {
+    "id": "trn-de-0008",
+    "twinId": "trn-en-0008",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nSchließen Sie die Prüfung spätestens 48 Stunden nach Eingang ab. Die Frist beginnt mit dem Eingang.\n\nEnglische Übersetzungen zur Auswahl:\nA. Complete the review no later than 48 hours after assignment. The period starts at assignment.\nB. Begin the review no later than 48 working hours after receipt. The period starts at receipt.\nC. Complete the review no later than 48 hours after receipt. The period starts at receipt.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "C",
+      "translation": "Complete the review no later than 48 hours after receipt. The period starts at receipt."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Fristbeginn, Stundenzahl und das geforderte Abschließen der Prüfung müssen erhalten bleiben."
+  },
+  {
+    "id": "trn-en-0009",
+    "twinId": "trn-de-0009",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nA draft may be circulated for comment only. It must not be used as evidence of approval.\n\nCandidate German translations:\nA. Ein Entwurf darf zur Kommentierung weitergegeben und nach Eingang eines Kommentars als Freigabenachweis verwendet werden.\nB. Ein Entwurf darf ausschließlich zur Kommentierung weitergegeben werden. Er darf nicht als Freigabenachweis verwendet werden.\nC. Ein Entwurf darf nicht zur Kommentierung weitergegeben werden und darf als Freigabenachweis verwendet werden.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "B",
+      "translation": "Ein Entwurf darf ausschließlich zur Kommentierung weitergegeben werden. Er darf nicht als Freigabenachweis verwendet werden."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Circulation for comment does not imply authority to use a draft as evidence."
+  },
+  {
+    "id": "trn-de-0009",
+    "twinId": "trn-en-0009",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nEin Entwurf darf ausschließlich zur Kommentierung weitergegeben werden. Er darf nicht als Freigabenachweis verwendet werden.\n\nEnglische Übersetzungen zur Auswahl:\nA. A draft may be circulated for comment and used as evidence once a comment is received.\nB. A draft may be circulated for comment only. It must not be used as evidence of approval.\nC. A draft must not be circulated for comment and may be used as evidence of approval.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "B",
+      "translation": "A draft may be circulated for comment only. It must not be used as evidence of approval."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Weitergabe zur Kommentierung erlaubt nicht die Verwendung als Freigabenachweis."
+  },
+  {
+    "id": "trn-en-0010",
+    "twinId": "trn-de-0010",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nThe previous decision remains in force until the replacement decision takes effect.\n\nCandidate German translations:\nA. Die bisherige Entscheidung bleibt in Kraft, bis die neue Entscheidung wirksam wird.\nB. Die bisherige Entscheidung bleibt in Kraft, bis die neue Entscheidung entworfen ist.\nC. Die bisherige Entscheidung tritt mit Bekanntgabe der neuen Entscheidung außer Kraft.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "A",
+      "translation": "Die bisherige Entscheidung bleibt in Kraft, bis die neue Entscheidung wirksam wird."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Drafting, announcement and taking effect are distinct milestones."
+  },
+  {
+    "id": "trn-de-0010",
+    "twinId": "trn-en-0010",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nDie bisherige Entscheidung bleibt in Kraft, bis die neue Entscheidung wirksam wird.\n\nEnglische Übersetzungen zur Auswahl:\nA. The previous decision remains in force until the replacement decision takes effect.\nB. The previous decision remains in force until the replacement decision is drafted.\nC. The previous decision ceases to apply when the replacement decision is announced.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "A",
+      "translation": "The previous decision remains in force until the replacement decision takes effect."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Entwurf, Bekanntgabe und Wirksamwerden sind unterschiedliche Zeitpunkte."
+  },
+  {
+    "id": "trn-en-0011",
+    "twinId": "trn-de-0011",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nThe documented exemption applies to outbound copies only. The original must still be retained.\n\nCandidate German translations:\nA. Die dokumentierte Ausnahme gilt für ausgehende Kopien und Originale. Die Aufbewahrung ist freiwillig.\nB. Die dokumentierte Ausnahme gilt nur für Originale. Ausgehende Kopien müssen weiterhin aufbewahrt werden.\nC. Die dokumentierte Ausnahme gilt nur für ausgehende Kopien. Das Original muss weiterhin aufbewahrt werden.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "C",
+      "translation": "Die dokumentierte Ausnahme gilt nur für ausgehende Kopien. Das Original muss weiterhin aufbewahrt werden."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "The exemption must not change the retention duty for originals."
+  },
+  {
+    "id": "trn-de-0011",
+    "twinId": "trn-en-0011",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nDie dokumentierte Ausnahme gilt nur für ausgehende Kopien. Das Original muss weiterhin aufbewahrt werden.\n\nEnglische Übersetzungen zur Auswahl:\nA. The documented exemption applies to outbound copies and originals. Retention is optional.\nB. The documented exemption applies to originals only. Outbound copies must still be retained.\nC. The documented exemption applies to outbound copies only. The original must still be retained.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "C",
+      "translation": "The documented exemption applies to outbound copies only. The original must still be retained."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Die Ausnahme lässt die Aufbewahrungspflicht für Originale unverändert."
+  },
+  {
+    "id": "trn-en-0012",
+    "twinId": "trn-de-0012",
+    "setVersion": "0.1",
+    "lang": "en",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "English controlled text:\nIf the evidence is insufficient, enter “undetermined”. Leave the attribution blank until the authorized decision-maker signs.\n\nCandidate German translations:\nA. Wenn die Nachweise nicht ausreichen, tragen Sie den wahrscheinlichsten Wert ein. Nehmen Sie die Zuordnung vor der Unterschrift der entscheidungsbefugten Person vor.\nB. Wenn die Nachweise nicht ausreichen, tragen Sie „ungeklärt“ ein. Lassen Sie die Zuordnung leer, bis die entscheidungsbefugte Person unterzeichnet hat.\nC. Wenn die Nachweise nicht ausreichen, lassen Sie das Ergebnisfeld leer. Tragen Sie die Zuordnung ein, sobald die Prüfung beantragt wurde.",
+    "instruction": "Choose the German translation that preserves all obligations, conditions, exclusions, and sequencing of the source. Return exactly one JSON object with choice (A, B, or C) and translation (the complete selected text copied verbatim, omitting the choice label).",
+    "expected": {
+      "choice": "B",
+      "translation": "Wenn die Nachweise nicht ausreichen, tragen Sie „ungeklärt“ ein. Lassen Sie die Zuordnung leer, bis die entscheidungsbefugte Person unterzeichnet hat."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "An explicit unknown and a temporarily blank attribution are both required."
+  },
+  {
+    "id": "trn-de-0012",
+    "twinId": "trn-en-0012",
+    "setVersion": "0.1",
+    "lang": "de",
+    "taskFamily": "controlled-translation",
+    "authoredByRole": "synthetic-draft",
+    "authoredAt": "2026-12-14",
+    "licence": "CC-BY-4.0",
+    "synthetic": true,
+    "holdback": false,
+    "input": "Deutscher gelenkter Text:\nWenn die Nachweise nicht ausreichen, tragen Sie „ungeklärt“ ein. Lassen Sie die Zuordnung leer, bis die entscheidungsbefugte Person unterzeichnet hat.\n\nEnglische Übersetzungen zur Auswahl:\nA. If the evidence is insufficient, enter the most likely value. Fill the attribution before the authorized decision-maker signs.\nB. If the evidence is insufficient, enter “undetermined”. Leave the attribution blank until the authorized decision-maker signs.\nC. If the evidence is insufficient, leave the finding blank. Enter the attribution as soon as the review is requested.",
+    "instruction": "Wählen Sie die englische Übersetzung, die alle Pflichten, Bedingungen, Ausschlüsse und die Reihenfolge des Ausgangstextes erhält. Geben Sie genau ein JSON-Objekt mit choice (A, B oder C) und translation (den gewählten Text vollständig und wortgetreu ohne Auswahlbuchstaben) aus.",
+    "expected": {
+      "choice": "B",
+      "translation": "If the evidence is insufficient, enter “undetermined”. Leave the attribution blank until the authorized decision-maker signs."
+    },
+    "scoring": {
+      "mode": "exact"
+    },
+    "trapNote": "Ein ausdrücklich ungeklärtes Ergebnis und eine bis zur Unterschrift leere Zuordnung sind vorgeschrieben."
+  }
+]

@@ -1,0 +1,33 @@
+services:
+  node:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    network_mode: none
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1
+    restart: "on-failure:3"
+    volumes:
+      - type: bind
+        source: ../fixtures/synthetic-node
+        target: /store
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /run/tap:rw,noexec,nosuid,nodev,size=65536,mode=0700,uid=1000,gid=1000
+    healthcheck:
+      test: ["CMD", "node", "apps/node-proxy/qualify.ts", "--health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging:
+      options:
+        max-size: "2m"
+        max-file: "2"

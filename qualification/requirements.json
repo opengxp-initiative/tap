@@ -1,0 +1,272 @@
+{
+  "$comment": "Tap requirements registry (OpenGxP format, matching Pin, Jig and Ink). Stable IDs (TAP-INV-NN, TAP-FR-NN, TAP-ING-NN); never renumber or reuse an ID. Tests carry `// @req <ID>` tags checked by scripts/traceability.ts. Packet TP-01 seeds engineering gates; each M1..M3 packet (TP-02..TP-09) adds its TAP-INV-* and TAP-FR-* entries alongside its automated tests.",
+  "version": 1,
+  "riskClasses": {
+    "high": "Direct impact on configured-item identity, digest enforcement, network/content isolation, OQ verdict integrity, or certificate authenticity. GAMP 5 / CSA: scripted, repeatable testing with retained evidence; at least one automated test is mandatory.",
+    "medium": "Indirect impact: supports a high-risk control or a failure is detectable before it affects a qualification verdict.",
+    "low": "No record or verdict impact (usability, presentation)."
+  },
+  "requirements": [
+    {
+      "id": "TAP-ING-01",
+      "group": "engineering",
+      "title": "Permissive-only dependency licence gate",
+      "statement": "Every shipped and workspace npm dependency in package-lock.json must be licensed under the founders' permissive allow-list (Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, Unicode-3.0, Unicode-DFS-2016, 0BSD, PostgreSQL, BlueOak-1.0.0, or dual-licensed under an allowed option). Unknown, copyleft, and source-available licences fail closed.",
+      "clauses": ["Plan §1.1", "Plan §5 TP-01"],
+      "risk": "high",
+      "rationale": "Prevents copyleft or proprietary contamination of Tap's Apache-2.0 open core."
+    },
+    {
+      "id": "TAP-ING-02",
+      "group": "engineering",
+      "title": "Deterministic workspace checks and exact pinned dependencies",
+      "statement": "The TypeScript workspace enforces strict typechecking, Prettier formatting, exact pinned dependency versions in package.json, and lockfile integrity on every CI run.",
+      "clauses": ["A11 §4.5", "Plan §3.1", "Plan §5 TP-01"],
+      "risk": "medium",
+      "rationale": "Keeps Tap's qualification and node-control tooling reproducible and reviewable."
+    },
+    {
+      "id": "TAP-ING-03",
+      "group": "engineering",
+      "title": "Automated requirement-to-test traceability gate",
+      "statement": "Every automated test carries at least one `// @req TAP-*` tag referencing a known requirement in qualification/requirements.json, and every high-risk requirement has at least one automated test. Untagged tests, unknown tags, malformed IDs, and untested high-risk requirements fail the check.",
+      "clauses": ["A11d §9.5", "GAMP 5 Ch. 4", "Plan §5 TP-01"],
+      "risk": "high",
+      "rationale": "Applies OpenGxP's requirement-to-test traceability discipline to Tap itself."
+    },
+    {
+      "id": "TAP-INV-02",
+      "group": "integrity",
+      "title": "Pre-start digest verification and QA approval enforcement (fail closed)",
+      "statement": "Before serving any request, Tap recomputes SHA-256 digests of every weight, tokenizer, chat template, and decoding config file on disk, verifies tensor-only extensions, computes the canonical configured-item ID, and requires a matching, unexpired entry in the QA-signed approved-models list. Any single-byte mismatch, missing file, unapproved item, or expired approval fails closed. Manifest creation and startup reject observed changes to files during the scan.",
+      "clauses": ["WP4 §3", "WP4 §5", "Plan §4.3", "Plan §5 TP-03"],
+      "risk": "high",
+      "rationale": "Prevents unapproved, modified, or expired model artifacts from serving regulated traffic."
+    },
+    {
+      "id": "TAP-INV-07",
+      "group": "integrity",
+      "title": "Eight-part canonical configured-item identity",
+      "statement": "The configured item is defined by all eight parts (weights, quantisation, tokenizer, chat template, decoding parameters, runtime, driver/compute libraries, and hardware) and identified by the SHA-256 of its RFC 8785 canonical JSON representation. Changing any single field in any part produces a different configured-item identifier.",
+      "clauses": ["WP4 §3", "Plan §4.3", "Plan §5 TP-03"],
+      "risk": "high",
+      "rationale": "Ensures silent drift in weights, tokenizer, template, decoding defaults, runtime, driver, or hardware cannot pass as the previously qualified item."
+    },
+    {
+      "id": "TAP-INV-08",
+      "group": "security",
+      "title": "Tensor-only weight formats (no pickle or arbitrary-code loading)",
+      "statement": "Tap only loads tensor-only model formats (safetensors, gguf, onnx) and refuses pickle or arbitrary-code formats (.pkl, .pickle, .pt, .pth, .ckpt, .joblib, .bin) and mismatched extensions at manifest build and startup verification.",
+      "clauses": ["WP4 §4", "Plan §4.3", "Plan §5 TP-03"],
+      "risk": "high",
+      "rationale": "Eliminates arbitrary code execution via model weight deserialization on regulated inference nodes."
+    },
+    {
+      "id": "TAP-FR-01",
+      "group": "manifest",
+      "title": "Strict schema validation and JSON Schema generation for manifests and approved-models lists",
+      "statement": "Configured-Item Manifests and QA-approved model lists are validated by strict Zod 4 schemas (rejecting unknown keys, unsafe paths, and Lane A manifests without a chat template digest) and published as deterministic JSON Schema 2020-12 files checked by CI.",
+      "clauses": ["Plan §4.3", "Plan §5 TP-03"],
+      "risk": "high",
+      "rationale": "Gives both TypeScript services and auditors a single authoritative, versioned contract for configured items and approvals."
+    },
+    {
+      "id": "TAP-FR-02",
+      "group": "feature",
+      "title": "Bilingual evaluation design",
+      "statement": "Reject unpaired, duplicated or non-synthetic cases and changes to a pinned set. Keep reference answers out of the model input.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "A malformed or leaked set inflates measured outcomes."
+    },
+    {
+      "id": "TAP-FR-03",
+      "group": "feature",
+      "title": "Conservative scoring",
+      "statement": "Keep identifiers, negations and missing values exact, allow only explicit unit conversions, count missing answers and report family, language and paired results separately.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "Aggregate accuracy can hide a fabricated expiry or a translation failure."
+    },
+    {
+      "id": "TAP-FR-04",
+      "group": "feature",
+      "title": "Evaluation identity",
+      "statement": "Require matching configuration for every observation and report the eight-part identity, set digest, hardware, sample size and uncertainty. Only a complete synchronous assistant reply without an error, refusal or tool request can pass the loopback check.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "Pooled results cannot describe a single configured item."
+    },
+    {
+      "id": "TAP-INV-10",
+      "group": "invariant",
+      "title": "Measured reproducibility",
+      "statement": "Record configured-item identity, hardware, sample size, paired disagreements and Wilson intervals with each report. Separate calibration from model results.",
+      "clauses": ["Plan §2 TAP-INV-10"],
+      "risk": "high",
+      "rationale": "A synthetic scorer self-test cannot establish model behavior."
+    },
+    {
+      "id": "TAP-FR-05",
+      "group": "feature",
+      "title": "Independent report replay",
+      "statement": "Recompute all scores and summaries from the retained answers and pinned case set. Reject reports that differ from the reconstruction or a separately supplied report digest. Reject repeated or empty values for CLI input, output and digest options. Reject the reserved scorer runtime as a source of model observations.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "An edited summary or a calibration presented as an observation can conceal failure."
+    },
+    {
+      "id": "TAP-FR-06",
+      "group": "feature",
+      "title": "Explicit calibration error injection",
+      "statement": "A requested invented-expiry calibration control must target ext-en-0042 with an explicitly absent expiry. Stop if the selected set cannot exercise that control.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "A passing calibration can conceal a missing negative control."
+    },
+    {
+      "id": "TAP-FR-07",
+      "group": "feature",
+      "title": "Private, exclusive evaluation reports",
+      "statement": "Check both report names before starting a run. Stage and flush both private files before publishing either complete report exclusively. Preserve existing outputs if a conflict appears during the evaluation.",
+      "clauses": ["Plan §5 TP-07"],
+      "risk": "high",
+      "rationale": "A stale summary alongside a new report can mislead reviewers and a late collision wastes inference work."
+    },
+    {
+      "id": "TAP-FR-08",
+      "group": "feature",
+      "title": "Synthetic reference node and qualification rehearsal",
+      "statement": "Verify independently pinned fixture files and runtime identity before listening on loopback. Report the configured-item identifier on each application response. Refuse missing access, unsupported requests, configuration changes and overflow. Exercise those refusals in a reproducible synthetic run.",
+      "clauses": ["Plan §4.4", "Plan §5 TP-05", "Plan §5 TP-06"],
+      "risk": "high",
+      "rationale": "A running mock endpoint must distinguish failures from successful checks and cannot establish inference quality."
+    },
+    {
+      "id": "TAP-INV-03",
+      "group": "invariant",
+      "title": "No interaction content in node diagnostics",
+      "statement": "Limit node logs and error bodies to operational codes and configuration identifiers. Do not retain prompts or responses on the node.",
+      "clauses": ["Plan §2 TAP-INV-03", "Plan §4.4"],
+      "risk": "high",
+      "rationale": "Diagnostic output must not become an additional copy of interaction content."
+    },
+    {
+      "id": "TAP-FR-09",
+      "group": "feature",
+      "title": "Publisher-authenticated quarantine and model inventory",
+      "statement": "Compare a signed transfer to an exact directory inventory and configured item. Require a trusted publisher key, matching publisher, permissive licence and structurally supported tensor files.",
+      "clauses": ["Plan §5 TP-04"],
+      "risk": "high",
+      "rationale": "Extension-only checks can admit renamed files or unreviewed siblings."
+    },
+    {
+      "id": "TAP-FR-10",
+      "group": "feature",
+      "title": "Signed installation checks",
+      "statement": "Verify an independent QA signature, reviewer key, configured item, permitted use, review dates, artifact digests, runtime binary and running gateway identity.",
+      "clauses": ["Plan §5 TP-06"],
+      "risk": "high",
+      "rationale": "A declaration or unsigned approval list alone cannot bind a live node to reviewed bytes."
+    },
+    {
+      "id": "TAP-FR-11",
+      "group": "feature",
+      "title": "Operational coverage and change control",
+      "statement": "Keep unavailable and unexecuted tests distinct from passes. Classify every configuration change and compare independently pinned evaluation reports. Escalate divergence or incomplete comparisons.",
+      "clauses": ["Plan §5 TP-06"],
+      "risk": "high",
+      "rationale": "Unmeasured results cannot support reduced testing."
+    },
+    {
+      "id": "TAP-INV-09",
+      "group": "invariant",
+      "title": "Offline Ink evidence",
+      "statement": "Package canonical Tap evidence with a signed Ink record. Require an independent root and offline verifier. Preserve failures and indeterminate time.",
+      "clauses": ["Plan §5 TP-06"],
+      "risk": "high",
+      "rationale": "Untrusted evidence cannot establish even a recorded result."
+    },
+    {
+      "id": "TAP-FR-12",
+      "group": "feature",
+      "title": "Lane B task-model certificate",
+      "statement": "Check all seven sections and bind the model files, configured item, stated measurements, issuer, review dates and responsibility notice to the signed certificate. On receiver comparison, require the entire publisher-authenticated inventory, local artifacts and matching measurement file.",
+      "clauses": ["Plan §5 TP-08"],
+      "risk": "high",
+      "rationale": "A generic signed archive does not establish which task configuration the issuer tested."
+    },
+    {
+      "id": "TAP-INV-06",
+      "group": "invariant",
+      "title": "Explicit overflow refusal",
+      "statement": "Check structured overflow refusals and recovery separately from untested memory exhaustion.",
+      "clauses": ["Plan §5 TP-06"],
+      "risk": "high",
+      "rationale": "A partial reply cannot establish successful completion."
+    },
+    {
+      "id": "TAP-FR-13",
+      "group": "feature",
+      "title": "Loopback engine integration",
+      "statement": "Check signed intake, QA and runtime digests before connecting to one operator-provided engine. Refuse mismatched identities and incomplete upstream replies. Return the configured item on application responses, including buffered event streams.",
+      "clauses": ["Plan §5 TP-05"],
+      "risk": "high",
+      "rationale": "A server can answer successfully for the wrong model or emit an incomplete answer."
+    },
+    {
+      "id": "TAP-INV-01",
+      "group": "invariant",
+      "title": "Restricted paths",
+      "statement": "Bind the supervisor to loopback and accept only a literal loopback engine origin without redirects. Keep the synthetic container network isolated. Host firewall and gateway bypass tests remain separate.",
+      "clauses": ["Plan §5 TP-05"],
+      "risk": "high",
+      "rationale": "An unreviewed route can disclose requests."
+    },
+    {
+      "id": "TAP-INV-04",
+      "group": "invariant",
+      "title": "Gateway admission boundary",
+      "statement": "Require a dedicated gateway credential and check the reviewed purpose before enabling the engine route. The upstream gateway must consume its own individual Pin admission tickets.",
+      "clauses": ["Plan §5 TP-05"],
+      "risk": "high",
+      "rationale": "A valid model identifier is not an admission decision."
+    },
+    {
+      "id": "TAP-INV-05",
+      "group": "invariant",
+      "title": "No implicit updates or telemetry",
+      "statement": "Keep the reference service offline without runtime installation. Contact only a declared local engine for inference. Explicit optional timestamping is separate from the node.",
+      "clauses": ["Plan §5 TP-05"],
+      "risk": "high",
+      "rationale": "Runtime downloads or telemetry can disclose information and break reproducibility."
+    },
+    {
+      "id": "TAP-FR-14",
+      "group": "feature",
+      "title": "Synthetic evidence rehearsal",
+      "statement": "Exercise signed transfer, QA approval, installation, operational checks, regression and synthetic certificate issuance without an external engine or service. Preserve incomplete results and export only public key material.",
+      "clauses": ["Plan §5 TP-06", "Plan §5 TP-08"],
+      "risk": "high",
+      "rationale": "A reproducible example should expose gaps without entrusting any persistent secrets to test code."
+    },
+    {
+      "id": "TAP-FR-15",
+      "group": "feature",
+      "title": "Machine-readable evaluation summaries",
+      "statement": "Report evaluation counts, source and digest in JSON on request while keeping case answers in the private report.",
+      "clauses": ["Plan §4.6"],
+      "risk": "medium",
+      "rationale": "Automated report checks should use explicit counts and the recorded digest."
+    },
+    {
+      "id": "TAP-FR-16",
+      "group": "feature",
+      "title": "Synthetic evidence identity",
+      "statement": "Preserve synthetic markers and the bundled fixture's identity through node responses, IQ, OQ, evaluation, regression and certificates. A reachable backend alone cannot establish that a real model loaded.",
+      "clauses": ["Plan §2 TAP-INV-10", "Plan §5 TP-06", "Plan §5 TP-08"],
+      "risk": "high",
+      "rationale": "The same synthetic bytes can be served by a mock backend with a different build ID."
+    }
+  ]
+}
