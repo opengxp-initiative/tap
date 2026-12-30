@@ -10,6 +10,8 @@ Use tiny synthetic fixtures. Do not attach real prompts, outputs, patient record
 
 ## Local checks
 
+GitHub Actions is disabled for this preview. Maintainers run reviewed revisions on private CI. Include your local test results with your pull request.
+
 Use Node.js 24.22.1 and the committed lockfile. Run from the repository root.
 
 For the independent Ink integration test, export `GXP_INK_BIN` with the absolute path to the trusted `gxp-ink` executable and put OpenSSL 3 on `PATH`. Without that variable the test is skipped. It uses a temporary test CA and timestamp authority on disk. Local HTTP tests bind only to a temporary loopback port.

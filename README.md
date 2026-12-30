@@ -17,14 +17,16 @@
 
 [![Catch an invented expiry date in Tap. Open the video player.](docs/demo/preview.gif)](https://www.opengxp.net/tap/#demo)
 
-**[Watch the Tap demo](https://www.opengxp.net/tap/#demo)** · [Transcript](docs/demo/README.md#transcript) · [Run it locally](docs/demo/README.md#reproduce-the-run)
+**[Watch the Tap demo](https://www.opengxp.net/tap/#demo)** · [Transcript](docs/demo/README.md#transcript) · [Run it locally](docs/demo/README.md#reproduce-the-run) · [Developer preview](https://www.opengxp.net/developers/#tap)
 
 ## Try it
 
-Use Node.js 24.22.1 and npm from the repository root. This checkout includes the synthetic data, tiny fixture files and pinned Ink kit. The controls below need no sibling repository, model or credentials.
+Use Node.js 24.22.1 and npm. If you already have a checkout, start at `npm ci` in the repository root. This checkout includes the synthetic data, tiny fixture files and pinned Ink kit. The controls below need no sibling repository, model or credentials.
 
 ```sh
-npm ci --ignore-scripts
+git clone https://github.com/opengxp-initiative/tap.git
+cd tap
+npm ci --include=optional --ignore-scripts
 npm run ink:check
 npm run tap -- eval check
 npm run tap -- eval demo --out calibration.json

@@ -4,7 +4,9 @@ Report suspected security vulnerabilities privately rather than opening a public
 
 ## How to report
 
-Write to **security@opengxp.net** with the subject `Security: OpenGxP Tap`. Include:
+[Report a vulnerability privately on GitHub](https://github.com/opengxp-initiative/tap/security/advisories/new). You can also email **security@opengxp.net** with the subject `Security: OpenGxP Tap`. Keep sensitive details out of the first email.
+
+Use synthetic examples and include the following details.
 
 - A description of the issue and the affected component, script, configuration, or specification section.
 - Steps to reproduce or a minimal proof of concept.
